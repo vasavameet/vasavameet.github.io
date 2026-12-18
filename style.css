@@ -1142,3 +1142,40 @@ button:focus-visible {
     transform: none !important;
   }
 }
+
+/* ==========================================
+   PREMIUM BACK TO TOP BUTTON
+========================================== */
+
+#back-to-top {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #d4af37;
+  border-radius: 50%;
+  background: #d4af37;
+  color: #080b12;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+#back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  background: transparent;
+  color: #d4af37;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  transform: translateY(-5px);
+}
