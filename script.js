@@ -129,3 +129,20 @@ if (backToTop) {
     });
   });
 }
+
+// ==========================================
+// 8. CUSTOM GOLDEN CURSOR MOVEMENT
+// ==========================================
+
+const customCursor = document.querySelector(".custom-cursor");
+
+if (
+  customCursor &&
+  window.matchMedia("(pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  document.addEventListener("mousemove", (event) => {
+    customCursor.style.left = event.clientX + "px";
+    customCursor.style.top = event.clientY + "px";
+  });
+}
