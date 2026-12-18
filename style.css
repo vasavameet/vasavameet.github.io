@@ -1179,3 +1179,34 @@ button:focus-visible {
   box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
   transform: translateY(-5px);
 }
+
+/* PREMIUM GOLDEN CUSTOM CURSOR */
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #d4af37;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.12);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.45);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+@media (pointer: fine) {
+  body:hover .custom-cursor {
+    opacity: 1;
+  }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor {
+    display: none;
+  }
+}
