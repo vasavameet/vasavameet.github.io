@@ -1154,7 +1154,7 @@ button:focus-visible {
   width: 48px;
   height: 48px;
   border: 1px solid #d4af37;
-  border-radius: 50%;
+  border-radius: 8px;
   background: #d4af37;
   color: #080b12;
   font-size: 25px;
