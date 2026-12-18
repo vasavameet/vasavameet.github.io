@@ -1,0 +1,260 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Roses 🌹</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff0f3, #ffd6e0);
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Main Card */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 80%;
+            max-width: 800px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 35px rgba(216, 27, 96, 0.25);
+            animation: appear 1.2s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Heading */
+        h1 {
+            color: #d81b60;
+            font-size: 40px;
+            text-shadow: 0 0 10px rgba(216, 27, 96, 0.3);
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        h2 {
+            color: #ad1457;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Rose Image */
+        .rose-image {
+            width: 500px;
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            transition: 0.5s;
+        }
+
+        .rose-image:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 12px 35px rgba(216, 27, 96, 0.4);
+        }
+
+        /* Back Button */
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #d81b60, #ec407a);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        .back:hover {
+            background: linear-gradient(45deg, #ad1457, #d81b60);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.5);
+        }
+
+        /* Falling Roses */
+        .rose {
+            position: fixed;
+            top: -50px;
+            z-index: 5;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            50% {
+                transform: translateY(50vh) translateX(80px) rotate(180deg);
+            }
+
+            100% {
+                transform: translateY(110vh) translateX(-80px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Different Rose Positions */
+        .rose:nth-child(1) {
+            left: 5%;
+            font-size: 30px;
+            animation-duration: 7s;
+        }
+
+        .rose:nth-child(2) {
+            left: 15%;
+            font-size: 22px;
+            animation-duration: 9s;
+            animation-delay: 2s;
+        }
+
+        .rose:nth-child(3) {
+            left: 30%;
+            font-size: 35px;
+            animation-duration: 8s;
+            animation-delay: 1s;
+        }
+
+        .rose:nth-child(4) {
+            left: 45%;
+            font-size: 25px;
+            animation-duration: 10s;
+            animation-delay: 3s;
+        }
+
+        .rose:nth-child(5) {
+            left: 60%;
+            font-size: 32px;
+            animation-duration: 7s;
+            animation-delay: 1s;
+        }
+
+        .rose:nth-child(6) {
+            left: 75%;
+            font-size: 25px;
+            animation-duration: 9s;
+            animation-delay: 4s;
+        }
+
+        .rose:nth-child(7) {
+            left: 90%;
+            font-size: 35px;
+            animation-duration: 8s;
+            animation-delay: 2s;
+        }
+
+        /* Small glowing particles */
+        .sparkle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: #ff80ab;
+            border-radius: 50%;
+            animation: sparkle 2s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            from {
+                opacity: 0.2;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Falling Roses -->
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+    <div class="rose">🌹</div>
+
+    <!-- Sparkles -->
+    <div class="sparkle" style="left:10%; top:20%;"></div>
+    <div class="sparkle" style="left:85%; top:30%;"></div>
+    <div class="sparkle" style="left:20%; top:70%;"></div>
+    <div class="sparkle" style="left:75%; top:75%;"></div>
+
+    <div class="container">
+
+        <h1>🌹 Beautiful Roses 🌹</h1>
+
+        <img
+            class="rose-image"
+            src="https://img3.stockfresh.com/files/o/oorka/m/48/4635409_stock-photo-group-of-red-pink-yellow-and-orange-rosses.jpg"
+            alt="Beautiful Roses">
+
+        <h2>About Roses 🌸</h2>
+
+        <p>
+            Roses are one of the most popular and beautiful flowers in the world.
+            They are available in many colors including red, pink, yellow, white,
+            and orange.
+        </p>
+
+        <p>
+            Roses are commonly associated with love, beauty, friendship and
+            affection. ❤️
+        </p>
+<p>Location: bhilod </p>
+<p>day     : sunday</p>
+        <a href="index.html" class="back">← Back</a>
+
+    </div>
+
+</body>
+</html>
+```
+
+

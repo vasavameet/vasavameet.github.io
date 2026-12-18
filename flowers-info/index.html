@@ -1,1 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEET - Flower World</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+            padding: 50px 20px;
+            color: #f8fafc;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dynamic Background Glows */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        body::before {
+            background: #0284c7;
+            top: 10%;
+            left: 5%;
+        }
+        body::after {
+            background: #6366f1;
+            bottom: 10%;
+            right: 5%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            padding: 35px 20px;
+            border-radius: 24px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .header h5 {
+            font-size: 15px;
+            color: #94a3b8;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 190px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card:hover img {
+            transform: scale(1.12) rotate(1deg);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            color: #f1f5f9;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        /* EXPLORE Button Effect */
+        .card a {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            padding: 12px 0;
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 12px;
+            letter-spacing: 1.5px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.3);
+            z-index: 1;
+        }
+
+        /* Button Hover & Click Wave Animation */
+        .card a::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.6s ease-out;
+            z-index: -1;
+        }
+
+        .card a:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .card a:hover {
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.5);
+            letter-spacing: 2.5px;
+        }
+
+        .card a:active {
+            transform: scale(0.96);
+        }
+
+        /* Page Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>My wonder full Memories in Frame</h1>
+        <h5>Photographed by Meet</h5>
+    </div>
+
+    <div class="box">
+        <!-- 1. Lotus -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://m.media-amazon.com/images/I/61xtSilwdmL._AC_UF1000,1000_QL80_.jpg" alt="Lotus">
+            </div>
+            <h3>Lotus</h3>
+            <a href="lotus.html">EXPLORE</a>
+        </div>
+
+        <!-- 2. Roses -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://img3.stockfresh.com/files/o/oorka/m/48/4635409_stock-photo-group-of-red-pink-yellow-and-orange-rosses.jpg" alt="Roses">
+            </div>
+            <h3>Roses</h3>
+            <a href="rose.html">EXPLORE</a>
+        </div>
+
+        <!-- 3. Jasmine -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://cdn.britannica.com/56/197956-050-5062911A/Arabian-jasmine.jpg" alt="Jasmine">
+            </div>
+            <h3>Jasmine</h3>
+            <a href="jasmine.html">EXPLORE</a>
+        </div>
+
+        <!-- 4. Marigold -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://i.pinimg.com/736x/24/af/24/24af24daa21968308ded2505050a684c.jpg" alt="Marigold">
+            </div>
+            <h3>Marigold</h3>
+            <a href="marygold.html">EXPLORE</a>
+        </div>
+
+        <!-- 5. Pink Lily -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://cdn.shopify.com/s/files/1/0267/2384/4271/files/lily-290852_1280.jpg?v=1738930433" alt="Pink Lily">
+            </div>
+            <h3>Pink Lily</h3>
+            <a href="lily.html">EXPLORE</a>
+        </div>
+
+        <!-- 6. Sunflower -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.stockcake.com/public/c/3/9/c398a5e0-9755-4cf9-b51d-cb41275a1334_large/sunflower-at-sunset-stockcake.jpg" alt="Sunflower">
+            </div>
+            <h3>Sunflower</h3>
+            <a href="suflower.html">EXPLORE</a>
+        </div>
+
+        <!-- 7. Purple Pansy -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://www.almanac.com/sites/default/files/users/Robin%20Sweetser/pansy-327188_1280.jpg" alt="Purple Pansy">
+            </div>
+            <h3>Purple Pansy</h3>
+            <a href="pansy.html">EXPLORE</a>
+        </div>
+
+        <!-- 8. Orchid -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?q=80&w=1000&auto=format&fit=crop" alt="Orchid">
+            </div>
+            <h3>Orchid</h3>
+            <a href="orchid.html">EXPLORE</a>
+        </div>
+
+        <!-- 9. Tulip -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?q=80&w=1000&auto=format&fit=crop" alt="Tulip">
+            </div>
+            <h3>Tulip</h3>
+            <a href="tulip.html">EXPLORE</a>
+        </div>
+
+        <!-- 10. Hibiscus -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTytBicSze9BgQO18zD8Y6iERPLvahm18zfJFuSqSDwRQ&s=10" alt="Hibiscus">
+            </div>
+            <h3>Sunset</h3>
+            <a href="hibiscus.html">EXPLORE</a>
+        </div>
+
+        <!-- 11. Dahlia -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?q=80&w=1000&auto=format&fit=crop" alt="Dahlia">
+            </div>
+            <h3>Dahlia</h3>
+            <a href="dahlia.html">EXPLORE</a>
+        </div>
+
+        <!-- 12. Carnation -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=1000&auto=format&fit=crop" alt="Carnation">
+            </div>
+            <h3>Carnation</h3>
+            <a href="carnation.html">EXPLORE</a>
+        </div>
+
+        <!-- 13. Lavender -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?q=80&w=1000&auto=format&fit=crop" alt="Lavender">
+            </div>
+            <h3>Lavender</h3>
+            <a href="lavender.html">EXPLORE</a>
+        </div>
+
+        <!-- 14. Cherry Blossom -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?q=80&w=1000&auto=format&fit=crop" alt="Cherry Blossom">
+            </div>
+            <h3>Cherry Blossom</h3>
+            <a href="cherry-blossom.html">EXPLORE</a>
+        </div>
+
+        <!-- 15. Hydrangea -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?q=80&w=1000&auto=format&fit=crop" alt="Hydrangea">
+            </div>
+            <h3>Hydrangea</h3>
+            <a href="hydrangea.html">EXPLORE</a>
+        </div>
+
+        <!-- 16. Daisy -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1606041008023-472dfb5e530f?q=80&w=1000&auto=format&fit=crop" alt="Daisy">
+            </div>
+            <h3>Daisy</h3>
+            <a href="daisy.html">EXPLORE</a>
+        </div>
+
+        <!-- 17. Poppy -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://i.pinimg.com/736x/55/81/e6/5581e6a423d55e8c3b9d744ca29918f9.jpg" alt="Poppy">
+            </div>
+            <h3>Poppy</h3>
+            <a href="poppy.html">EXPLORE</a>
+        </div>
+
+        <!-- 18. Iris -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT88QsfGspQaJRl2VEFYD3xJzKRYwuAipH_d_PhODL-KA&s=10" alt="Iris">
+            </div>
+            <h3>Iris</h3>
+            <a href="iris.html">EXPLORE</a>
+        </div>
+
+        <!-- 19. Daffodil -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu7g8_0_IGqeBmNGHRfAGd_Thg5yQm27-UMdGor085_w&s=10" alt="Daffodil">
+            </div>
+            <h3>Daffodil</h3>
+            <a href="daffodil.html">EXPLORE</a>
+        </div>
+
+        <!-- 20. Peony -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUGlYBE-m_6tzmAR4buzFbn37xeOhvcDtdgq2g2bgRYK2VKHis4susJOwP&s=10" alt="Peony">
+            </div>
+            <h3>Peony</h3>
+            <a href="peony.html">EXPLORE</a>
+        </div>
+
+        <!-- 21. Bird of Paradise -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1508784411316-02b8cd4d3a3a?q=80&w=1000&auto=format&fit=crop" alt="Bird of Paradise">
+            </div>
+            <h3>Bird of Paradise</h3>
+            <a href="bird-of-paradise.html">EXPLORE</a>
+        </div>
+
+        <!-- 22. Chrysanthemum -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMItWzbasy13HS77yO2h0p-WUFETvd9i7VMWOI-emEZQ&s=10" alt="Chrysanthemum">
+            </div>
+            <h3>Chrysanthemum</h3>
+            <a href="chrysanthemum.html">EXPLORE</a>
+        </div>
+
+        <!-- 23. Plumeria (Frangipani) -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjCkJGRqZDhi-gjDw-z2gYk8Sjq9daQnVPWofdVDOKZg&s=10" alt="Plumeria">
+            </div>
+            <h3>Plumeria</h3>
+            <a href="plumeria.html">EXPLORE</a>
+        </div>
+
+        <!-- 24. Bougainvillea -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8oOaowS9pU9I7T0kSsi1WzbJTNUMj-q_rDNh-u4e5jw&s=10" alt="Bougainvillea">
+            </div>
+            <h3>Bougainvillea</h3>
+            <a href="bougainvillea.html">EXPLORE</a>
+        </div>
+
+        <!-- 25. Zinnia -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxT2HItI2zff3AXhZINMfpclgo1xxJ13b5Uk0UmUwXwA&s=10" alt="Zinnia">
+            </div>
+            <h3>Zinnia</h3>
+            <a href="zinnia.html">EXPLORE</a>
+        </div>
+
+        
+        
+        <!-- 28. Ranunculus -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7nKLLRuV5VmXN20-6i82kYcVsSvOA2RpNH1NsJRfDUA&s=10" alt="Ranunculus">
+            </div>
+            <h3>Ranunculus</h3>
+            <a href="ranunculus.html">EXPLORE</a>
+        </div>
+
+        <!-- 29. Aster -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1572454591674-2739f30d8c40?q=80&w=1000&auto=format&fit=crop" alt="Aster">
+            </div>
+            <h3>Aster</h3>
+            <a href="aster.html">EXPLORE</a>
+        </div>
+
+        <!-- 30. Cosmos -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxEKuWHWP3_I67aw-qTmg7zfcteHeXvt4EYSctvDuA6Q&s=10" alt="Cosmos">
+            </div>
+            <h3>Cosmos</h3>
+            <a href="cosmos.html">EXPLORE</a>
+        </div>
+
+        
+        <!-- 32. Magnolia -->
+        <div class="card">
+            <div class="img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1XGDJswRqmP8fN2sPaCbQ-VbHyKo8TYMiZ_JDgpN0OA&s=10" alt="Magnolia">
+            </div>
+            <h3>Magnolia</h3>
+            <a href="magnolia.html">EXPLORE</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEET - Adventure Destinations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+            padding: 50px 20px;
+            color: #f8fafc;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dynamic Background Glows */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        body::before {
+            background: #0284c7;
+            top: 10%;
+            left: 5%;
+        }
+        body::after {
+            background: #6366f1;
+            bottom: 10%;
+            right: 5%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            padding: 35px 20px;
+            border-radius: 24px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .header h5 {
+            font-size: 15px;
+            color: #94a3b8;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 190px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card:hover img {
+            transform: scale(1.12) rotate(1deg);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            color: #f1f5f9;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        /* EXPLORE Button Effect */
+        .card a {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            padding: 12px 0;
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 12px;
+            letter-spacing: 1.5px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.3);
+            z-index: 1;
+        }
+
+        /* Button Hover & Click Wave Animation */
+        .card a::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.6s ease-out;
+            z-index: -1;
+        }
+
+        .card a:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .card a:hover {
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.5);
+            letter-spacing: 2.5px;
+        }
+
+        .card a:active {
+            transform: scale(0.96);
+        }
+
+        /* Page Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Staggered Card Load Delay */
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+        .card:nth-child(7) { animation-delay: 0.7s; }
+        .card:nth-child(8) { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Destination to Inspire Adventure</h1>
+        <h5>Photographed by Meet</h5>
+    </div>
+
+    <div class="box">
+        <div class="card">
+            <div class="img-container">
+                <img src="https://m.media-amazon.com/images/I/61xtSilwdmL._AC_UF1000,1000_QL80_.jpg" alt="Lotus">
+            </div>
+            <h3>Lotus</h3>
+            <a href="lotus.html">EXPLORE</a>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="https://img3.stockfresh.com/files/o/oorka/m/48/4635409_stock-photo-group-of-red-pink-yellow-and-orange-rosses.jpg" alt="Roses">
+            </div>
+            <h3>Roses</h3>
+            <a href="rose.html">EXPLORE</a>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="https://cdn.britannica.com/56/197956-050-5062911A/Arabian-jasmine.jpg" alt="Jasmine">
+            </div>
+            <h3>Jasmine</h3>
+            <a href="jasmine.html">EXPLORE</a>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="https://i.pinimg.com/736x/24/af/24/24af24daa21968308ded2505050a684c.jpg" alt="Marigold">
+            </div>
+            <h3>Marigold</h3>
+            <a href="marygold.html">EXPLORE</a>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="https://cdn.shopify.com/s/files/1/0267/2384/4271/files/lily-290852_1280.jpg?v=1738930433" alt="Pink Lily">
+            </div>
+            <h3>Pink Lily</h3>
+            <a href="lily.html">EXPLORE</a>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="https://4kwallpapers.com/images/walls/thumbs/4182.jpg" alt="Blue Vivid">
+            </div>
+            <h3>Blue Vivid</h3>
+            <a href="blue.html">EXPLORE</a>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="https://images.stockcake.com/public/c/3/9/c398a5e0-9755-4cf9-b51d-cb41275a1334_large/sunflower-at-sunset-stockcake.jpg" alt="Sunflower">
+            </div>
+            <h3>Sunflower</h3>
+            <a href="sun.html">EXPLORE</a>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="https://www.almanac.com/sites/default/files/users/Robin%20Sweetser/pansy-327188_1280.jpg" alt="Purple Pansy">
+            </div>
+            <h3>Purple Pansy</h3>
+            <a href="index.html">EXPLORE</a>
+        </div>
+    </div>
+
+</body>
+</html>

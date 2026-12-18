@@ -1,0 +1,231 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotus Flower</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#ffe4ec,#f8bbd0,#e1bee7);
+            text-align:center;
+            overflow-x:hidden;
+            min-height:100vh;
+            position:relative;
+        }
+
+        /* Floating Lotus Flowers */
+        .lotus{
+            position:fixed;
+            top:-50px;
+            font-size:35px;
+            animation: fall linear infinite;
+            opacity:0.8;
+            z-index:1;
+        }
+
+        .lotus:nth-child(1){
+            left:10%;
+            animation-duration:8s;
+        }
+
+        .lotus:nth-child(2){
+            left:25%;
+            animation-duration:10s;
+            animation-delay:2s;
+        }
+
+        .lotus:nth-child(3){
+            left:45%;
+            animation-duration:9s;
+            animation-delay:1s;
+        }
+
+        .lotus:nth-child(4){
+            left:65%;
+            animation-duration:11s;
+            animation-delay:3s;
+        }
+
+        .lotus:nth-child(5){
+            left:85%;
+            animation-duration:8s;
+            animation-delay:2s;
+        }
+
+        @keyframes fall{
+            0%{
+                transform:translateY(-100px) rotate(0deg);
+                opacity:0;
+            }
+            20%{
+                opacity:1;
+            }
+            100%{
+                transform:translateY(110vh) translateX(80px) rotate(360deg);
+                opacity:0;
+            }
+        }
+
+        /* Main Container */
+        .container{
+            position:relative;
+            z-index:10;
+            width:80%;
+            max-width:900px;
+            margin:50px auto;
+            background:rgba(255,255,255,0.9);
+            padding:35px;
+            border-radius:25px;
+            backdrop-filter:blur(10px);
+            box-shadow:0 10px 35px rgba(0,0,0,0.2);
+            animation:show 1s ease;
+        }
+
+        @keyframes show{
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        /* Heading */
+        h1{
+            color:#e91e63;
+            font-size:45px;
+            margin-bottom:20px;
+            text-shadow:0 0 15px rgba(233,30,99,0.4);
+            animation:glow 2s infinite alternate;
+        }
+
+        @keyframes glow{
+            from{
+                text-shadow:0 0 10px #ff80ab;
+            }
+            to{
+                text-shadow:0 0 30px #e91e63;
+            }
+        }
+
+        h2{
+            color:#c2185b;
+            margin-top:20px;
+        }
+
+        p{
+            font-size:18px;
+            line-height:1.8;
+            color:#555;
+        }
+
+        /* Image Effects */
+        .container img{
+            width:400px;
+            max-width:100%;
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+            transition:0.5s;
+        }
+
+        .container img:hover{
+            transform:scale(1.08) rotate(2deg);
+            box-shadow:0 15px 35px rgba(233,30,99,0.5);
+        }
+
+        /* Button */
+        .back{
+            display:inline-block;
+            margin-top:25px;
+            padding:12px 28px;
+            background:linear-gradient(45deg,#e91e63,#ff4081);
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            transition:0.4s;
+            box-shadow:0 5px 15px rgba(233,30,99,0.4);
+        }
+
+        .back:hover{
+            transform:translateY(-5px);
+            box-shadow:0 10px 20px rgba(233,30,99,0.5);
+        }
+
+        /* Water Waves */
+        .wave{
+            position:fixed;
+            bottom:0;
+            width:100%;
+            height:100px;
+            background:rgba(255,255,255,0.2);
+            border-radius:50%;
+            animation:wave 6s infinite linear;
+        }
+
+        @keyframes wave{
+            0%{
+                transform:translateX(0);
+            }
+            50%{
+                transform:translateX(30px);
+            }
+            100%{
+                transform:translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Lotus -->
+    <div class="lotus">🌸</div>
+    <div class="lotus">🌸</div>
+    <div class="lotus">🌸</div>
+    <div class="lotus">🌸</div>
+    <div class="lotus">🌸</div>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <h1>🌸 Lotus  🌸</h1>
+
+        <img src="https://m.media-amazon.com/images/I/61xtSilwdmL._AC_UF1000,1000_QL80_.jpg"
+             alt="Beautiful Lotus">
+
+        <h2>About Lotus pics</h2>
+
+        <p>
+            The lotus is a beautiful aquatic flower that grows in ponds
+            and lakes. It is associated with purity, beauty and peace.
+        </p>
+
+        <p>
+            Lotus flowers can be found in pink, white and purple colors.
+        </p>
+        <P>
+          location:valiya 
+        </P>
+        <p> 
+          Monday 08/09/2026
+        </p>
+        <a href="index.html" class="back">← Back</a>
+
+    </div>
+
+    <div class="wave"></div>
+
+</body>
+</html>
+```

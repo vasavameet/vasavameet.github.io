@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MEET - Flower Gallery</title>
+
+<style>
+
+/* ---------- BODY ---------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dff6ff, #fce4ec, #fff3cd);
+    min-height: 100vh;
+}
+
+/* ---------- HEADING ---------- */
+.header {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+.header h1 {
+    font-size: 42px;
+    color: #222;
+    margin-bottom: 10px;
+
+    text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+    animation: fadeDown 1.2s ease;
+}
+
+.header h5 {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+    font-weight: normal;
+
+    animation: fadeUp 1.5s ease;
+}
+
+
+/* ---------- CARD CONTAINER ---------- */
+.box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+
+/* ---------- CARD ---------- */
+.card {
+    position: relative;
+
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+
+    border-radius: 25px;
+
+    border-top: 5px solid #4fc3f7;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.15);
+
+    text-align: center;
+
+    padding: 20px;
+
+    transition: all 0.4s ease;
+
+    overflow: hidden;
+
+    animation: cardAppear 1s ease;
+}
+
+
+/* ---------- CARD HOVER ---------- */
+.card:hover {
+
+    transform: translateY(-15px) scale(1.04);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.3);
+
+    border-top-color: #ff4081;
+}
+
+
+/* ---------- IMAGE ---------- */
+.card img {
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 20px;
+
+    object-fit: cover;
+
+    margin-bottom: 15px;
+
+    transition: all 0.5s ease;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.2);
+}
+
+
+/* IMAGE ZOOM EFFECT */
+.card:hover img {
+
+    transform: scale(1.1) rotate(2deg);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.4);
+}
+
+
+/* ---------- TITLE ---------- */
+.card h3 {
+
+    font-size: 25px;
+
+    margin: 10px 0 18px;
+
+    color: #333;
+
+    transition: 0.3s;
+}
+
+
+.card:hover h3 {
+
+    color: #ff4081;
+
+    letter-spacing: 2px;
+}
+
+
+/* ---------- MORE BUTTON ---------- */
+.card a {
+
+    display: inline-block;
+
+    text-decoration: none;
+
+    color: white;
+
+    background: linear-gradient(
+        45deg,
+        #03a9f4,
+        #7e57c2
+    );
+
+    padding: 10px 22px;
+
+    border-radius: 25px;
+
+    font-weight: bold;
+
+    transition: all 0.3s ease;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.2);
+}
+
+
+.card a:hover {
+
+    background: linear-gradient(
+        45deg,
+        #ff4081,
+        #ff9800
+    );
+
+    transform: scale(1.1);
+
+    box-shadow:
+        0 8px 20px rgba(255,64,129,0.4);
+}
+
+
+/* ---------- GLOW EFFECT ---------- */
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    background: rgba(79,195,247,0.2);
+
+    border-radius: 50%;
+
+    top: -70px;
+    right: -70px;
+
+    transition: 0.5s;
+}
+
+
+.card:hover::before {
+
+    transform: scale(2);
+
+    background: rgba(255,64,129,0.15);
+}
+
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes fadeDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 600px) {
+
+    .header h1 {
+        font-size: 30px;
+    }
+
+    .box {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        width: auto;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+<h1>🌸 Destination to Inspire Adventure by Meet 🌸</h1>
+
+<h5>
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+<br>
+tempor incididunt ut labore et dolore magna aliqua. Imperdiet sed
+<br>
+eiusmod nisi porta lorem mollis aliquam.
+</h5>
+
+</div>
+
+
+<!-- FLOWER CARDS -->
+
+<div class="box">
+
+
+<div class="card">
+
+<img src="https://m.media-amazon.com/images/I/61xtSilwdmL._AC_UF1000,1000_QL80_.jpg"
+alt="Pink Lotus">
+
+<h3>Lotus</h3>
+
+<a href="lotus.html">MORE</a>
+
+</div>
+
+
+
+<div class="card">
+
+<img src="https://img3.stockfresh.com/files/o/oorka/m/48/4635409_stock-photo-group-of-red-pink-yellow-and-orange-rosses.jpg"
+alt="Red Rose">
+
+<h3>Roses</h3>
+
+<a href="rose.html">MORE</a>
+
+</div>
+
+
+
+<div class="card">
+
+<img src="https://cdn.britannica.com/56/197956-050-5062911A/Arabian-jasmine.jpg"
+alt="Jasmine">
+
+<h3>Jasmine</h3>
+
+<a href="jasmine.html">MORE</a>
+
+</div>
+
+
+
+<div class="card">
+
+<img src="https://i.pinimg.com/736x/24/af/24/24af24daa21968308ded2505050a684c.jpg"
+alt="Marigold">
+
+<h3>Marigold</h3>
+
+<a href="marygold.html">MORE</a>
+
+</div>
+
+
+
+<div class="card">
+
+<img src="https://cdn.shopify.com/s/files/1/0267/2384/4271/files/lily-290852_1280.jpg?v=1738930433"
+alt="Pink Lily">
+
+<h3>Pink Lily</h3>
+
+<a href="lily.html">MORE</a>
+
+</div>
+
+
+
+<div class="card">
+
+<img src="https://4kwallpapers.com/images/walls/thumbs/4182.jpg"
+alt="Blue Flower">
+
+<h3>Blue Vivid</h3>
+
+<a href="blue.html">MORE</a>
+
+</div>
+
+
+
+<div class="card">
+
+<img src="https://images.stockcake.com/public/c/3/9/c398a5e0-9755-4cf9-b51d-cb41275a1334_large/sunflower-at-sunset-stockcake.jpg"
+alt="Sunflower">
+
+<h3>Sunflower</h3>
+
+<a href="sun.html">MORE</a>
+
+</div>
+
+
+
+<div class="card">
+
+<img src="https://www.almanac.com/sites/default/files/users/Robin%20Sweetser/pansy-327188_1280.jpg"
+alt="Purple Pansy">
+
+<h3>Purple Pansy</h3>
+
+<a href="purl.html">MORE</a>
+
+</div>
+
+
+</div>
+
+</body>
+</html>
