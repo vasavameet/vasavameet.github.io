@@ -1110,3 +1110,35 @@ button:focus-visible {
         transition-duration: .01ms !important;
     }
 }
+
+/* ==========================================
+   PREMIUM SCROLL REVEAL ANIMATION
+========================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth hero parallax */
+.hero-art {
+  transition: transform 0.25s ease-out;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible,
+  .hero-art {
+    transition: none !important;
+    transform: none !important;
+  }
+}
