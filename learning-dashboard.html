@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meet | Learning Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#080b12;color:#f4f4f4;
+  font-family:Arial,sans-serif;padding:35px 7%;
+}
+header{text-align:center;margin-bottom:40px}
+header h1{font-size:clamp(28px,5vw,48px);color:#55eaff}
+header p{color:#aaa;margin-top:10px}
+.container{max-width:1000px;margin:auto}
+.summary,.card{
+  background:#111827;border:1px solid #26374b;
+  border-radius:16px;padding:24px;margin-bottom:20px;
+}
+.summary{text-align:center}
+.total{font-size:48px;color:#55eaff;font-weight:bold;margin:12px}
+.progress{
+  height:12px;background:#26374b;border-radius:20px;
+  overflow:hidden;margin-top:12px
+}
+.bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#55eaff,#a855f7);
+  border-radius:20px;transition:width .5s
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card h2{font-size:19px;margin-bottom:12px}
+.card p{color:#aaa;font-size:14px}
+.value{color:#55eaff;font-weight:bold}
+input[type=range]{width:100%;margin-top:18px;accent-color:#55eaff;cursor:pointer}
+footer{text-align:center;color:#777;margin-top:35px;font-size:13px}
+button{
+  background:#55eaff;color:#080b12;border:0;
+  padding:12px 20px;border-radius:8px;
+  font-weight:bold;cursor:pointer;margin-top:15px
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>⚡ MEET'S LEARNING HUB</h1>
+<p>My Personal Developer Growth Dashboard</p>
+</header>
+
+<section class="summary">
+<p>OVERALL LEARNING PROGRESS</p>
+<div class="total" id="total">0%</div>
+<div class="progress"><div class="bar" id="totalBar"></div></div>
+<p style="margin-top:12px;color:#aaa">Keep learning. Keep building.</p>
+</section>
+
+<div class="cards" id="cards"></div>
+
+<section class="summary">
+<h2>🎯 My Learning Mission</h2>
+<p style="color:#aaa;margin-top:10px">Building skills. Creating projects. Growing every day.</p>
+<button onclick="resetProgress()">Reset Progress</button>
+</section>
+
+<footer>MADE BY VASAVA MEET | LEARNING NEVER STOPS ⚡</footer>
+</div>
+
+<script>
+const subjects=[
+ {name:"Artificial Intelligence",icon:"🤖",progress:35},
+ {name:"Machine Learning",icon:"🧠",progress:25},
+ {name:"Cybersecurity",icon:"🛡️",progress:30},
+ {name:"Full Stack Development",icon:"💻",progress:60},
+ {name:"Advanced Web Technologies",icon:"🌐",progress:45}
+];
+
+const saved=localStorage.getItem("meetLearningProgress");
+if(saved){
+ try{
+  const values=JSON.parse(saved);
+  subjects.forEach((s,i)=>{if(Number.isFinite(values[i]))s.progress=Math.max(0,Math.min(100,values[i]));});
+ }catch(e){}
+}
+
+function render(){
+ const cards=document.getElementById("cards");
+ cards.innerHTML="";
+ subjects.forEach((s,i)=>{
+  cards.innerHTML+=`
+  <section class="card">
+   <h2>${s.icon} ${s.name}</h2>
+   <p>Learning progress: <span class="value" id="value${i}">${s.progress}%</span></p>
+   <div class="progress"><div class="bar" id="bar${i}"></div></div>
+   <input type="range" min="0" max="100" value="${s.progress}"
+    aria-label="${s.name} progress"
+    oninput="updateProgress(${i},this.value)">
+  </section>`;
+ });
+ updateTotal();
+ subjects.forEach((s,i)=>document.getElementById("bar"+i).style.width=s.progress+"%");
+}
+
+function updateProgress(i,value){
+ subjects[i].progress=Number(value);
+ document.getElementById("value"+i).textContent=value+"%";
+ document.getElementById("bar"+i).style.width=value+"%";
+ localStorage.setItem("meetLearningProgress",JSON.stringify(subjects.map(s=>s.progress)));
+ updateTotal();
+}
+
+function updateTotal(){
+ const total=Math.round(subjects.reduce((sum,s)=>sum+s.progress,0)/subjects.length);
+ document.getElementById("total").textContent=total+"%";
+ document.getElementById("totalBar").style.width=total+"%";
+}
+
+function resetProgress(){
+ if(confirm("Reset all learning progress?")){
+  subjects.forEach(s=>s.progress=0);
+  localStorage.removeItem("meetLearningProgress");
+  render();
+ }
+}
+render();
+</script>
+</body>
+</html>
