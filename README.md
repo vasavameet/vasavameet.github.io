@@ -62,32 +62,9 @@ A technology enthusiast and BCA student passionate about exploring the digital w
 - 🔐 Cybersecurity & E-Commerce
 - 🚀 Building Creative Digital Experiences
 
-</td>
-<td width="45%" valign="top">
 
-<h2>⌨️ DEVELOPER TERMINAL</h2>
 
-<img src="https://img.shields.io/badge/●_SYSTEM_ONLINE-00F7FF?style=for-the-badge&labelColor=050505" alt="System Online"/>
 
-<pre>
-┌──[ MEET@CYBERSPACE ]──[ ONLINE ]
-│
-├─ $ whoami
-│  ├─ Name: Meetkumar Vasava
-│  ├─ Role: Web Developer
-│  ├─ Education: BCA Student
-│  └─ Focus: AI | Web | Cybersecurity
-│
-├─ $ current_mission
-│  ├─ Building creative projects
-│  ├─ Exploring Artificial Intelligence
-│  └─ Mastering new technologies
-│
-└─ $ system_status
-   ├─ [✓] LEARNING
-   ├─ [✓] BUILDING
-   └─ [✓] EVOLVING
-</pre>
 
 </td>
 </tr>
