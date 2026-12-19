@@ -1,130 +1,565 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meet | Learning Dashboard</title>
+<meta name="theme-color" content="#080b16">
+<title>MEET.OS | Neural Learning Command Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080b16;
+  --panel:#101629;
+  --panel2:#141d34;
+  --cyan:#00e5ff;
+  --purple:#9b5cff;
+  --pink:#ff4fc8;
+  --text:#eef3ff;
+  --muted:#8995b2;
+  --border:rgba(130,160,255,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
-  background:#080b12;color:#f4f4f4;
-  font-family:Arial,sans-serif;padding:35px 7%;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,sans-serif;overflow-x:hidden;
 }
-header{text-align:center;margin-bottom:40px}
-header h1{font-size:clamp(28px,5vw,48px);color:#55eaff}
-header p{color:#aaa;margin-top:10px}
-.container{max-width:1000px;margin:auto}
-.summary,.card{
-  background:#111827;border:1px solid #26374b;
-  border-radius:16px;padding:24px;margin-bottom:20px;
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+  radial-gradient(ellipse at 15% 15%,rgba(0,229,255,.10),transparent 35%),
+  radial-gradient(ellipse at 85% 25%,rgba(155,92,255,.13),transparent 35%),
+  radial-gradient(ellipse at 50% 100%,rgba(255,79,200,.07),transparent 40%);
 }
-.summary{text-align:center}
-.total{font-size:48px;color:#55eaff;font-weight:bold;margin:12px}
-.progress{
-  height:12px;background:#26374b;border-radius:20px;
-  overflow:hidden;margin-top:12px
+body:after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(100,140,255,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(100,140,255,.025) 1px,transparent 1px);
+  background-size:42px 42px;
 }
-.bar{
-  height:100%;width:0%;
-  background:linear-gradient(90deg,#55eaff,#a855f7);
-  border-radius:20px;transition:width .5s
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.particle{
+  position:fixed;width:3px;height:3px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 12px var(--cyan);
+  opacity:.5;pointer-events:none;z-index:-1;
+  animation:float 9s infinite ease-in-out;
 }
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card h2{font-size:19px;margin-bottom:12px}
-.card p{color:#aaa;font-size:14px}
-.value{color:#55eaff;font-weight:bold}
-input[type=range]{width:100%;margin-top:18px;accent-color:#55eaff;cursor:pointer}
-footer{text-align:center;color:#777;margin-top:35px;font-size:13px}
-button{
-  background:#55eaff;color:#080b12;border:0;
-  padding:12px 20px;border-radius:8px;
-  font-weight:bold;cursor:pointer;margin-top:15px
+@keyframes float{50%{transform:translate(25px,-70px);opacity:.9}}
+.layout{min-height:100vh}
+.sidebar{
+  width:255px;position:fixed;inset:0 auto 0 0;
+  padding:27px 19px;background:rgba(9,14,29,.92);
+  border-right:1px solid var(--border);backdrop-filter:blur(18px);
+  z-index:10;display:flex;flex-direction:column;
+}
+.logo{
+  font:800 23px Orbitron,sans-serif;letter-spacing:2px;
+  padding:4px 10px 30px;
+}
+.logo span{color:var(--cyan);text-shadow:0 0 18px var(--cyan)}
+.profile{
+  padding:18px 13px;background:linear-gradient(135deg,rgba(0,229,255,.09),rgba(155,92,255,.09));
+  border:1px solid var(--border);border-radius:15px;margin-bottom:28px;
+}
+.avatar{
+  width:43px;height:43px;border-radius:13px;
+  display:grid;place-items:center;font:700 17px Orbitron;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  color:#07101c;margin-bottom:12px;
+}
+.profile strong{display:block;font-size:13px;letter-spacing:.5px}
+.profile small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.online{color:#42f5a5!important}
+.nav-label{font-size:10px;color:#687592;letter-spacing:2px;padding:0 12px 12px}
+.nav{display:grid;gap:7px}
+.nav a{
+  display:flex;align-items:center;gap:13px;padding:13px 14px;
+  border-radius:10px;color:#9ba8c5;font-size:13px;transition:.25s;
+}
+.nav a:hover,.nav a.active{
+  color:white;background:linear-gradient(90deg,rgba(0,229,255,.13),rgba(155,92,255,.09));
+  border:1px solid rgba(0,229,255,.17);
+}
+.nav a span{font-size:17px;width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;color:#65718d;font-size:10px;letter-spacing:1.5px;padding:15px 10px}
+.main{margin-left:255px;padding:0 42px 55px;max-width:1600px}
+.topbar{
+  height:78px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);margin-bottom:40px;
+}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.breadcrumb b{color:var(--cyan)}
+.system-time{font:600 11px Orbitron;color:var(--cyan);letter-spacing:1px}
+.status{font-size:11px;color:#63f5b0;margin-top:5px;text-align:right}
+.hero{padding:30px 0 32px;position:relative}
+.eyebrow{color:var(--cyan);font:600 10px Orbitron;letter-spacing:3px}
+.hero h1{
+  font:800 clamp(34px,5vw,64px) Orbitron,sans-serif;
+  line-height:1.2;letter-spacing:-2px;margin:17px 0;
+}
+.gradient{
+  background:linear-gradient(90deg,var(--cyan),#a78bfa,var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{max-width:620px;color:var(--muted);font-size:14px;line-height:1.8}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{
+  border:1px solid rgba(0,229,255,.4);border-radius:9px;
+  padding:12px 18px;background:linear-gradient(110deg,rgba(0,229,255,.17),rgba(155,92,255,.16));
+  color:white;font-size:11px;font-weight:700;letter-spacing:1px;
+  transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 25px rgba(0,229,255,.17)}
+.btn.secondary{border-color:var(--border);background:rgba(255,255,255,.035);color:#aab6d1}
+.section{margin-top:36px;scroll-margin-top:25px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}
+.section-heading h2{font:700 17px Orbitron;letter-spacing:1px;margin:0}
+.section-heading small{color:var(--muted);font-size:11px}
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;
+}
+.card{
+  background:linear-gradient(145deg,rgba(19,29,52,.94),rgba(12,18,34,.96));
+  border:1px solid var(--border);border-radius:15px;padding:21px;
+  position:relative;overflow:hidden;transition:.3s;
+}
+.card:hover{border-color:rgba(0,229,255,.38);transform:translateY(-3px)}
+.card:before{
+  content:"";position:absolute;width:110px;height:110px;border-radius:50%;
+  background:rgba(0,229,255,.07);filter:blur(35px);right:-35px;top:-40px;
+}
+.stat-label{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+.stat-value{font:700 29px Orbitron;margin:13px 0 7px}
+.stat-note{font-size:10px;color:#7e8ba9}
+.cyan{color:var(--cyan)}.purple{color:#b58aff}.pink{color:var(--pink)}
+.content-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:17px}
+.skill-list{display:grid;gap:19px}
+.skill-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.skill-top strong{font-size:12px;font-weight:600}
+.skill-top span{font:600 12px Orbitron;color:var(--cyan)}
+input[type=range]{
+  width:100%;height:5px;appearance:none;border-radius:20px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:15px;height:15px;border-radius:50%;
+  background:white;border:3px solid var(--cyan);box-shadow:0 0 12px var(--cyan);
+}
+input[type=range]::-moz-range-thumb{
+  width:11px;height:11px;border-radius:50%;
+  background:white;border:3px solid var(--cyan);box-shadow:0 0 12px var(--cyan);
+}
+.skill-meta{display:flex;justify-content:space-between;color:#697794;font-size:9px;margin-top:8px}
+.analytics{text-align:center}
+.ring{
+  width:185px;height:185px;margin:10px auto 20px;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--cyan) 0%,var(--purple) 45%,#27304a 45%);
+  transition:background .4s;
+}
+.ring:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#111a30}
+.ring-inner{position:relative;z-index:1}
+.ring-inner strong{display:block;font:700 35px Orbitron}
+.ring-inner small{font-size:9px;color:var(--muted);letter-spacing:2px}
+.analytics-details{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.analytics-details div{padding:10px 4px;background:rgba(255,255,255,.035);border-radius:9px}
+.analytics-details b{font:600 16px Orbitron;display:block}
+.analytics-details span{font-size:9px;color:var(--muted)}
+.insight{margin-top:16px;padding:12px;border-radius:9px;background:rgba(0,229,255,.06);color:#9db5ce;font-size:11px;line-height:1.7}
+.progress-track{height:5px;background:#28334c;border-radius:20px;margin-top:17px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));transition:width .4s}
+.missions{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.mission-icon{font-size:24px;margin-bottom:17px}
+.mission h3{font-size:13px;margin:0 0 9px}
+.mission p{font-size:11px;color:var(--muted);line-height:1.7;min-height:55px}
+.mission-tag{font-size:9px;color:var(--cyan);letter-spacing:1.5px}
+.activity{
+  display:flex;align-items:end;gap:8px;height:115px;padding:15px 5px 0;
+}
+.bar{flex:1;min-width:5px;border-radius:5px 5px 0 0;background:linear-gradient(0deg,var(--purple),var(--cyan));opacity:.75;transition:.3s}
+.bar:hover{opacity:1;filter:brightness(1.4)}
+.quote{
+  margin-top:35px;padding:30px;border-radius:15px;text-align:center;
+  border:1px solid var(--border);
+  background:linear-gradient(110deg,rgba(0,229,255,.07),rgba(155,92,255,.08),rgba(255,79,200,.05));
+}
+.quote p{font:700 clamp(14px,2vw,20px) Orbitron;line-height:1.7;letter-spacing:1px}
+.quote span{font-size:10px;color:var(--cyan);letter-spacing:3px}
+footer{text-align:center;padding:35px 0 0;color:#56627e;font-size:10px;letter-spacing:1px}
+.toast{
+  position:fixed;right:25px;bottom:25px;padding:14px 20px;
+  border:1px solid rgba(0,229,255,.4);border-radius:10px;
+  background:#111c31;color:white;font-size:12px;
+  opacity:0;transform:translateY(15px);transition:.3s;pointer-events:none;z-index:20;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1100px){
+  .main{padding-left:25px;padding-right:25px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .missions{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .sidebar{
+    position:sticky;width:100%;height:auto;inset:0;padding:13px 15px;
+    display:block;border-right:0;border-bottom:1px solid var(--border);
+  }
+  .logo{padding:0 4px 12px;font-size:19px}
+  .profile,.nav-label,.sidebar-bottom{display:none}
+  .nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:3px}
+  .nav a{white-space:nowrap;padding:9px 11px;font-size:11px}
+  .nav a span{font-size:14px}
+  .main{margin:0;padding:0 17px 35px}
+  .topbar{height:60px;margin-bottom:18px}
+  .hero{padding-top:22px}
+  .hero h1{letter-spacing:-1px}
+  .content-grid{grid-template-columns:1fr}
+  .stats{gap:10px}
+  .card{padding:16px}
+  .stat-value{font-size:23px}
+  .section{margin-top:27px}
+}
+@media(max-width:420px){
+  .stats{grid-template-columns:1fr 1fr}
+  .system-time{font-size:9px}
+  .stat-value{font-size:20px}
+  .hero h1{font-size:34px}
 }
 </style>
 </head>
+
 <body>
-<div class="container">
-<header>
-<h1>⚡ MEET'S LEARNING HUB</h1>
-<p>My Personal Developer Growth Dashboard</p>
-</header>
+<div id="particles"></div>
 
-<section class="summary">
-<p>OVERALL LEARNING PROGRESS</p>
-<div class="total" id="total">0%</div>
-<div class="progress"><div class="bar" id="totalBar"></div></div>
-<p style="margin-top:12px;color:#aaa">Keep learning. Keep building.</p>
-</section>
+<aside class="sidebar">
+  <div class="logo">MEET<span>.OS</span></div>
 
-<div class="cards" id="cards"></div>
+  <div class="profile">
+    <div class="avatar">MV</div>
+    <strong>MEETKUMAR VASAVA</strong>
+    <small>BCA STUDENT · DEVELOPER</small>
+    <small class="online">● SYSTEM ONLINE</small>
+  </div>
 
-<section class="summary">
-<h2>🎯 My Learning Mission</h2>
-<p style="color:#aaa;margin-top:10px">Building skills. Creating projects. Growing every day.</p>
-<button onclick="resetProgress()">Reset Progress</button>
-</section>
+  <div class="nav-label">COMMAND CENTER</div>
+  <nav class="nav">
+    <a href="#overview" class="active"><span>⌂</span> Overview</a>
+    <a href="#skills"><span>◈</span> Skill Matrix</a>
+    <a href="#analytics"><span>◉</span> Analytics</a>
+    <a href="#missions"><span>⚡</span> My Missions</a>
+  </nav>
 
-<footer>MADE BY VASAVA MEET | LEARNING NEVER STOPS ⚡</footer>
-</div>
+  <div class="sidebar-bottom">SYSTEM VERSION 2.0 · MEET.OS</div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="breadcrumb">MEET.OS / <b>LEARNING DASHBOARD</b></div>
+    <div>
+      <div class="system-time" id="clock">--:--:--</div>
+      <div class="status">● ALL SYSTEMS OPERATIONAL</div>
+    </div>
+  </header>
+
+  <section class="hero" id="overview">
+    <div class="eyebrow">✦ PERSONAL GROWTH INTERFACE</div>
+    <h1>BUILD YOUR<br><span class="gradient">NEXT LEVEL.</span></h1>
+    <p>
+      Welcome to your personal learning command center. Track your skills,
+      monitor your growth and turn your technology goals into real achievements.
+    </p>
+    <div class="actions">
+      <a href="#skills" class="btn">UPDATE MY SKILLS ↗</a>
+      <button class="btn secondary" id="resetBtn">↻ RESET TRACKER</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>◈ SYSTEM OVERVIEW</h2>
+      <small>YOUR LEARNING SNAPSHOT</small>
+    </div>
+    <div class="stats">
+      <div class="card">
+        <div class="stat-label">TOTAL PROGRESS</div>
+        <div class="stat-value cyan" id="totalProgress">39%</div>
+        <div class="stat-note">Average skill development</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">ACTIVE SKILLS</div>
+        <div class="stat-value purple" id="activeSkills">05</div>
+        <div class="stat-note">Skills in your learning matrix</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">SKILLS MASTERED</div>
+        <div class="stat-value pink" id="masteredSkills">00</div>
+        <div class="stat-note">Skills at 100% progress</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">NEXT MILESTONE</div>
+        <div class="stat-value cyan" id="milestone">50%</div>
+        <div class="stat-note">Next overall progress target</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="content-grid">
+    <section class="section card" id="skills">
+      <div class="section-heading">
+        <h2>◈ SKILL MATRIX</h2>
+        <small>ADJUST YOUR LEVELS</small>
+      </div>
+
+      <div class="skill-list" id="skillList">
+        <div class="skill">
+          <div class="skill-top"><strong>Artificial Intelligence</strong><span id="value-ai">35%</span></div>
+          <input type="range" min="0" max="100" value="35" data-skill="ai" aria-label="Artificial Intelligence progress">
+          <div class="skill-meta"><span>BEGINNER</span><span>EXPERT</span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><strong>Machine Learning</strong><span id="value-ml">25%</span></div>
+          <input type="range" min="0" max="100" value="25" data-skill="ml" aria-label="Machine Learning progress">
+          <div class="skill-meta"><span>BEGINNER</span><span>EXPERT</span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><strong>Cybersecurity</strong><span id="value-cyber">30%</span></div>
+          <input type="range" min="0" max="100" value="30" data-skill="cyber" aria-label="Cybersecurity progress">
+          <div class="skill-meta"><span>BEGINNER</span><span>EXPERT</span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><strong>Full Stack Development</strong><span id="value-fullstack">60%</span></div>
+          <input type="range" min="0" max="100" value="60" data-skill="fullstack" aria-label="Full Stack Development progress">
+          <div class="skill-meta"><span>BEGINNER</span><span>EXPERT</span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><strong>Advanced Web Technologies</strong><span id="value-web">45%</span></div>
+          <input type="range" min="0" max="100" value="45" data-skill="web" aria-label="Advanced Web Technologies progress">
+          <div class="skill-meta"><span>BEGINNER</span><span>EXPERT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card analytics" id="analytics">
+      <div class="section-heading">
+        <h2>◉ GROWTH ANALYTICS</h2>
+        <small>LIVE DATA</small>
+      </div>
+      <div class="ring" id="progressRing">
+        <div class="ring-inner">
+          <strong id="ringValue">39%</strong>
+          <small>OVERALL GROWTH</small>
+        </div>
+      </div>
+      <div class="analytics-details">
+        <div><b class="cyan" id="averageValue">39%</b><span>AVERAGE</span></div>
+        <div><b class="purple" id="remainingValue">61%</b><span>REMAINING</span></div>
+        <div><b class="pink" id="completedValue">0</b><span>MASTERED</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="insight" id="insight">
+        Keep learning consistently. Every small improvement moves you forward.
+      </div>
+    </section>
+  </div>
+
+  <section class="section" id="missions">
+    <div class="section-heading">
+      <h2>⚡ ACTIVE MISSIONS</h2>
+      <small>YOUR DEVELOPMENT PATH</small>
+    </div>
+    <div class="missions">
+      <div class="card mission">
+        <div class="mission-icon">🤖</div>
+        <h3>AI & MACHINE LEARNING</h3>
+        <p>Explore intelligent systems, model training, data analysis and AI innovation.</p>
+        <div class="mission-tag">MISSION 01 · INTELLIGENCE</div>
+      </div>
+      <div class="card mission">
+        <div class="mission-icon">🛡️</div>
+        <h3>CYBERSECURITY</h3>
+        <p>Build security awareness and develop AI-powered protection tools.</p>
+        <div class="mission-tag">MISSION 02 · DEFENSE</div>
+      </div>
+      <div class="card mission">
+        <div class="mission-icon">💻</div>
+        <h3>FULL STACK DEVELOPMENT</h3>
+        <p>Create professional websites and powerful web applications.</p>
+        <div class="mission-tag">MISSION 03 · CREATION</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section card">
+    <div class="section-heading">
+      <h2>▥ ACTIVITY VISUALIZER</h2>
+      <small>DECORATIVE VISUAL · NOT REAL ACTIVITY DATA</small>
+    </div>
+    <div class="activity" aria-label="Decorative activity visualization">
+      <div class="bar" style="height:35%"></div>
+      <div class="bar" style="height:60%"></div>
+      <div class="bar" style="height:45%"></div>
+      <div class="bar" style="height:75%"></div>
+      <div class="bar" style="height:55%"></div>
+      <div class="bar" style="height:90%"></div>
+      <div class="bar" style="height:65%"></div>
+      <div class="bar" style="height:48%"></div>
+      <div class="bar" style="height:82%"></div>
+      <div class="bar" style="height:58%"></div>
+      <div class="bar" style="height:95%"></div>
+      <div class="bar" style="height:70%"></div>
+      <div class="bar" style="height:50%"></div>
+      <div class="bar" style="height:85%"></div>
+      <div class="bar" style="height:62%"></div>
+      <div class="bar" style="height:100%"></div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <p>“DON'T JUST LEARN TECHNOLOGY.<br><span class="gradient">BUILD THE FUTURE WITH IT.</span>”</p>
+    <span>— MEETKUMAR VASAVA</span>
+  </section>
+
+  <footer>MEET.OS · PERSONAL LEARNING COMMAND CENTER · MADE BY MEET</footer>
+</main>
+
+<div class="toast" id="toast">✓ Progress saved successfully!</div>
 
 <script>
-const subjects=[
- {name:"Artificial Intelligence",icon:"🤖",progress:35},
- {name:"Machine Learning",icon:"🧠",progress:25},
- {name:"Cybersecurity",icon:"🛡️",progress:30},
- {name:"Full Stack Development",icon:"💻",progress:60},
- {name:"Advanced Web Technologies",icon:"🌐",progress:45}
-];
+const defaults = {
+  ai:35,
+  ml:25,
+  cyber:30,
+  fullstack:60,
+  web:45
+};
 
-const saved=localStorage.getItem("meetLearningProgress");
-if(saved){
- try{
-  const values=JSON.parse(saved);
-  subjects.forEach((s,i)=>{if(Number.isFinite(values[i]))s.progress=Math.max(0,Math.min(100,values[i]));});
- }catch(e){}
+const storageKey = "meetOSSkills";
+let skills = {...defaults};
+let toastTimer;
+
+function loadProgress(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if(saved && typeof saved === "object"){
+      Object.keys(defaults).forEach(key=>{
+        if(Number.isFinite(saved[key])){
+          skills[key] = Math.max(0,Math.min(100,saved[key]));
+        }
+      });
+    }
+  }catch(error){
+    console.warn("Could not load saved progress.",error);
+  }
 }
 
-function render(){
- const cards=document.getElementById("cards");
- cards.innerHTML="";
- subjects.forEach((s,i)=>{
-  cards.innerHTML+=`
-  <section class="card">
-   <h2>${s.icon} ${s.name}</h2>
-   <p>Learning progress: <span class="value" id="value${i}">${s.progress}%</span></p>
-   <div class="progress"><div class="bar" id="bar${i}"></div></div>
-   <input type="range" min="0" max="100" value="${s.progress}"
-    aria-label="${s.name} progress"
-    oninput="updateProgress(${i},this.value)">
-  </section>`;
- });
- updateTotal();
- subjects.forEach((s,i)=>document.getElementById("bar"+i).style.width=s.progress+"%");
+function saveProgress(){
+  try{
+    localStorage.setItem(storageKey,JSON.stringify(skills));
+  }catch(error){
+    console.warn("Could not save progress.",error);
+  }
 }
 
-function updateProgress(i,value){
- subjects[i].progress=Number(value);
- document.getElementById("value"+i).textContent=value+"%";
- document.getElementById("bar"+i).style.width=value+"%";
- localStorage.setItem("meetLearningProgress",JSON.stringify(subjects.map(s=>s.progress)));
- updateTotal();
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = "✓ " + message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove("show"),2200);
 }
 
-function updateTotal(){
- const total=Math.round(subjects.reduce((sum,s)=>sum+s.progress,0)/subjects.length);
- document.getElementById("total").textContent=total+"%";
- document.getElementById("totalBar").style.width=total+"%";
+function updateDashboard(){
+  const keys = Object.keys(skills);
+  const values = Object.values(skills);
+  const total = Math.round(values.reduce((a,b)=>a+b,0)/keys.length);
+  const mastered = values.filter(value=>value===100).length;
+
+  keys.forEach(key=>{
+    const slider = document.querySelector(`[data-skill="${key}"]`);
+    const label = document.getElementById("value-"+key);
+    if(slider) slider.value = skills[key];
+    if(label) label.textContent = skills[key]+"%";
+  });
+
+  document.getElementById("totalProgress").textContent = total+"%";
+  document.getElementById("activeSkills").textContent = keys.length.toString().padStart(2,"0");
+  document.getElementById("masteredSkills").textContent = mastered.toString().padStart(2,"0");
+  document.getElementById("ringValue").textContent = total+"%";
+  document.getElementById("averageValue").textContent = total+"%";
+  document.getElementById("remainingValue").textContent = (100-total)+"%";
+  document.getElementById("completedValue").textContent = mastered;
+  document.getElementById("progressFill").style.width = total+"%";
+
+  const nextMilestone = Math.min(100,Math.ceil((total+1)/10)*10);
+  document.getElementById("milestone").textContent = nextMilestone+"%";
+
+  const ring = document.getElementById("progressRing");
+  ring.style.background =
+    `conic-gradient(var(--cyan) 0%,var(--purple) ${total}%,#27304a ${total}%)`;
+
+  let message = "Keep learning consistently. Every small improvement moves you forward.";
+  if(total>=80) message = "Outstanding progress! You're getting closer to mastering your technology skills.";
+  else if(total>=50) message = "Great momentum! Keep building projects and strengthening your knowledge.";
+  else if(total<25) message = "Your journey is just beginning. Start small, stay consistent and keep improving.";
+
+  document.getElementById("insight").textContent = message;
 }
 
-function resetProgress(){
- if(confirm("Reset all learning progress?")){
-  subjects.forEach(s=>s.progress=0);
-  localStorage.removeItem("meetLearningProgress");
-  render();
- }
+document.querySelectorAll("[data-skill]").forEach(slider=>{
+  slider.addEventListener("input",event=>{
+    const key = event.target.dataset.skill;
+    skills[key] = Number(event.target.value);
+    updateDashboard();
+    saveProgress();
+    showToast("Learning progress updated!");
+  });
+});
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(!confirm("Reset all skill progress to the original default values?")) return;
+  skills = {...defaults};
+  saveProgress();
+  updateDashboard();
+  showToast("Tracker reset to default values!");
+});
+
+function updateClock(){
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("en-IN",{hour12:false});
 }
-render();
+
+updateClock();
+setInterval(updateClock,1000);
+
+document.querySelectorAll(".nav a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.querySelectorAll(".nav a").forEach(item=>item.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
+function createParticles(){
+  const container = document.getElementById("particles");
+  for(let i=0;i<22;i++){
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.style.left = Math.random()*100+"vw";
+    particle.style.top = Math.random()*100+"vh";
+    particle.style.animationDelay = Math.random()*8+"s";
+    particle.style.animationDuration = (6+Math.random()*8)+"s";
+    container.appendChild(particle);
+  }
+}
+
+loadProgress();
+updateDashboard();
+createParticles();
 </script>
 </body>
 </html>
