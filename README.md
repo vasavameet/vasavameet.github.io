@@ -235,6 +235,24 @@ Explore flower galleries and individual pages with useful flower information.
 
 ---
 
+---
+
+<h1 align="center">🎯 WHAT I'M FOCUSING ON</h1>
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/01-ARTIFICIAL%20INTELLIGENCE-00F7FF?style=for-the-badge&labelColor=0D1117"/>
+<br/><br/>
+<img src="https://img.shields.io/badge/02-MACHINE%20LEARNING-9D00FF?style=for-the-badge&labelColor=0D1117"/>
+<br/><br/>
+<img src="https://img.shields.io/badge/03-CYBERSECURITY-FF00FF?style=for-the-badge&labelColor=0D1117"/>
+<br/><br/>
+<img src="https://img.shields.io/badge/04-FULL%20STACK%20DEVELOPMENT-00F7FF?style=for-the-badge&labelColor=0D1117"/>
+<br/><br/>
+<img src="https://img.shields.io/badge/05-ADVANCED%20WEB%20TECHNOLOGIES-9D00FF?style=for-the-badge&labelColor=0D1117"/>
+
+</div>
+
 ## 📊 GITHUB STATISTICS
 
 <div align="center">
@@ -250,6 +268,33 @@ Explore flower galleries and individual pages with useful flower information.
 </div>
 
 ---
+
+---
+
+<h1 align="center">⚡ CURRENTLY BUILDING</h1>
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/PROJECT-AI%20CYBERSHIELD-00F7FF?style=for-the-badge&logo=shield&logoColor=black"/>
+
+### 🛡️ AI CyberShield
+
+**ADVANCED AI CYBERSECURITY PLATFORM**
+
+An intelligent cybersecurity platform designed to detect phishing URLs, analyze suspicious activities and strengthen digital security using Machine Learning and Artificial Intelligence.
+
+<br/>
+
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white"/>
+<img src="https://img.shields.io/badge/Machine%20Learning-9D00FF?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Ollama-00F7FF?style=for-the-badge&logoColor=black"/>
+
+<br/><br/>
+
+`PHISHING DETECTION` • `AI ANALYSIS` • `CYBERSECURITY`
+
+</div>
 
 ## 🐍 CONTRIBUTION SNAKE
 
